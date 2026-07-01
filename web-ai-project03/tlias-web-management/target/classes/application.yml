@@ -1,0 +1,42 @@
+server:
+  port: 8080
+#配置数据库的连接信息
+#配置文件优先级由低到高。。
+#  - application.yaml（忽略）
+#  - application.yml
+#  - application.properties
+#  - java系统属性（-Dxxx=xxx）(-Dserver.port=9000
+#  - 命令行参数（--xxx=xxx）(--server.port=10010
+spring:
+  application:
+    name: tlias-web-management
+    #数据库的连接信息
+  datasource:
+    url: jdbc:mysql://localhost:3306/light_meal
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    password: 1234
+  servlet:
+    multipart:
+      #最大请求大小（包括所有文件和表单数据
+      max-request-size: 10MB
+      #最大文件大小
+      max-file-size: 10MB
+mybatis:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    #驼峰命名映射
+    map-underscore-to-camel-case: true
+
+#配置事务管理日志级别
+logging:
+  level:
+    org.springframework.jdbc.support.JdbcTransactionManager: debug
+
+#阿里云oss
+aliyun:
+  oss:
+    endpoint: https://oss-cn-beijing.aliyuncs.com
+    bucketName: bgheima-tlias
+    region: cn-beijing
+

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.itheima.mapper.StatsMapper">
+
+    <select id="countByStatus" resultType="com.itheima.pojo.StatsResult">
+        SELECT CASE status
+            WHEN 1 THEN '待接单'
+            WHEN 2 THEN '已接单'
+            WHEN 3 THEN '已完成'
+            WHEN 4 THEN '已取消'
+            END AS name,
+            COUNT(*) AS count
+        FROM `order`
+        GROUP BY status
+    </select>
+
+    <select id="salesByCategory" resultType="com.itheima.pojo.StatsResult">
+        SELECT c.name,
+               COALESCE(SUM(oi.price * oi.quantity), 0) AS amount
+        FROM category c
+        LEFT JOIN product p ON c.id = p.category_id
+        LEFT JOIN order_item oi ON p.id = oi.product_id
+        LEFT JOIN `order` o ON oi.order_id = o.id AND o.status != 4
+        GROUP BY c.id, c.name
+        ORDER BY amount DESC
+    </select>
+
+    <select id="topProducts" resultType="com.itheima.pojo.StatsResult">
+        SELECT p.name,
+               COALESCE(SUM(oi.quantity), 0) AS count
+        FROM product p
+        LEFT JOIN order_item oi ON p.id = oi.product_id
+        LEFT JOIN `order` o ON oi.order_id = o.id AND o.status != 4
+        WHERE o.id IS NOT NULL
+        GROUP BY p.id, p.name
+        ORDER BY count DESC
+        LIMIT #{limit}
+    </select>
+
+</mapper>

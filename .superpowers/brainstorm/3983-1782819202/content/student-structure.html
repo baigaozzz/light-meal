@@ -1,0 +1,26 @@
+<h2>学生端整体结构</h2>
+<p class="subtitle">学生打开后看到什么？哪种入口方式更合适？</p>
+
+<div class="options">
+  <div class="option" data-choice="a" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>独立入口页</h3>
+      <p>学生打开直接看到商品浏览页（类似外卖首页），顶部有分类筛选 + 商品列表，底部有购物车图标。整个页面就是一个"逛-选-买"的流程，不需要侧边栏。</p>
+    </div>
+  </div>
+  <div class="option" data-choice="b" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>仿管理端布局</h3>
+      <p>沿用管理端的侧边栏布局：商品浏览、我的订单、个人信息三个菜单。风格统一，开发效率高，但学生用起来略显"后台"。</p>
+    </div>
+  </div>
+  <div class="option" data-choice="c" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>底部Tab导航（手机风格）</h3>
+      <p>底部三个tab：首页(商品浏览)、订单、我的。适合移动端，PC端也能用但风格偏向APP。</p>
+    </div>
+  </div>
+</div>
